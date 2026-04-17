@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux Commander - Apprendre les Commandes Linux</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.8/iconify-icon.min.js"></script>
+</head>
+<body class="bg-gray-900 text-gray-100">
+    <div class="min-h-screen">
+        <!-- Header -->
+        <header class="bg-gradient-to-r from-blue-900 to-blue-800 shadow-lg sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 py-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <img src="https://www.kernel.org/theme/images/logos/tux.png" alt="Linux Logo" class="w-12 h-12">
+                        <h1 class="text-4xl font-bold text-white">SudoLearn</h1>
+                    </div>
+                    <div class="text-sm text-blue-200 flex items-center gap-2">
+                        <iconify-icon icon="mdi:console-line" class="text-xl"></iconify-icon>
+                        600+ Commandes Linux
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Container -->
+        <div class="max-w-7xl mx-auto px-4 py-8">
+            <!-- Tab Navigation -->
+            <div class="flex gap-4 mb-8 border-b border-gray-700">
+                <button onclick="switchTab('commander')" id="tab-commander" class="tab-btn px-6 py-3 text-lg font-semibold border-b-2 border-blue-500 text-blue-400 flex items-center gap-2">
+                    <iconify-icon icon="mdi:magnify" class="text-xl"></iconify-icon>
+                    Commandes
+                </button>
+                <button onclick="switchTab('exercises')" id="tab-exercises" class="tab-btn px-6 py-3 text-lg font-semibold border-b-2 border-transparent text-gray-400 hover:text-gray-200 flex items-center gap-2">
+                    <iconify-icon icon="mdi:notebook-edit-outline" class="text-xl"></iconify-icon>
+                    Exercices
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn px-6 py-3 text-lg font-semibold border-b-2 border-transparent text-gray-400 hover:text-gray-200 flex items-center gap-2">
+                    <iconify-icon icon="mdi:help-circle-outline" class="text-xl"></iconify-icon>
+                    Quiz
+                </button>
+            </div>
+
+            <!-- TAB 1: COMMANDER -->
+            <div id="commander-tab" class="tab-content">
+                <!-- Controls Row -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                    <!-- Search -->
+                    <div class="md:col-span-2">
+                        <div class="relative">
+                            <iconify-icon icon="mdi:magnify" class="absolute left-3 top-3.5 text-gray-500 text-xl"></iconify-icon>
+                            <input type="text" id="searchInput" placeholder="Rechercher une commande..." 
+                                class="w-full pl-10 pr-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-blue-500">
+                        </div>
+                    </div>
+
+                    <!-- Category Filter -->
+                    <div class="relative">
+                        <iconify-icon icon="mdi:tag-multiple" class="absolute left-3 top-3.5 text-gray-500 text-xl pointer-events-none"></iconify-icon>
+                        <select id="categoryFilter" class="w-full pl-10 pr-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-blue-500 appearance-none">
+                            <option value="">Toutes les catégories</option>
+                            <option value="Fichiers">Fichiers</option>
+                            <option value="Répertoires">Répertoires</option>
+                            <option value="Texte">Texte</option>
+                            <option value="Système">Système</option>
+                            <option value="Réseau">Réseau</option>
+                            <option value="Permissions">Permissions</option>
+                            <option value="Processus">Processus</option>
+                            <option value="Utilitaires">Utilitaires</option>
+                        </select>
+                    </div>
+
+                    <!-- Difficulty Filter -->
+                    <div class="relative">
+                        <iconify-icon icon="mdi:layers" class="absolute left-3 top-3.5 text-gray-500 text-xl pointer-events-none"></iconify-icon>
+                        <select id="difficultyFilter" class="w-full pl-10 pr-4 py-3 bg-gray-800 border border-gray-700 rounded-lg text-white focus:outline-none focus:border-blue-500 appearance-none">
+                            <option value="">Tous niveaux</option>
+                            <option value="Débutant">Débutant</option>
+                            <option value="Intermédiaire">Intermédiaire</option>
+                            <option value="Avancé">Avancé</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Results Counter -->
+                <div class="mb-4 text-gray-400">
+                    Résultats: <span id="resultsCount">0</span> commande(s)
+                </div>
+
+                <!-- Commands Grid -->
+                <div id="commandsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+                    <!-- Commands will be populated by JavaScript -->
+                </div>
+
+                <!-- Pagination -->
+                <div class="flex justify-center gap-2 mt-8">
+                    <button onclick="previousPage()" class="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg transition">
+                        <iconify-icon icon="mdi:chevron-left"></iconify-icon>
+                        Précédent
+                    </button>
+                    <div id="pageIndicator" class="px-4 py-2"></div>
+                    <button onclick="nextPage()" class="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg transition">
+                        Suivant
+                        <iconify-icon icon="mdi:chevron-right"></iconify-icon>
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAB 2: EXERCISES -->
+            <div id="exercises-tab" class="tab-content hidden">
+                <div class="bg-gray-800 rounded-lg p-8 border border-gray-700">
+                    <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                        <iconify-icon icon="mdi:dumbbell" class="text-3xl text-blue-400"></iconify-icon>
+                        Exercices Pratiques
+                    </h2>
+                    
+                    <div id="exercisesContainer" class="space-y-6">
+                        <!-- Exercises will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: QUIZ -->
+            <div id="quiz-tab" class="tab-content hidden">
+                <div class="bg-gray-800 rounded-lg p-8 border border-gray-700">
+                    <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                        <iconify-icon icon="mdi:brain" class="text-3xl text-blue-400"></iconify-icon>
+                        Quiz - Testez vos Connaissances
+                    </h2>
+                    
+                    <div id="quizContainer">
+                        <!-- Quiz will be populated by JavaScript -->
+                    </div>
+
+                    <div id="quizResults" class="hidden mt-8 p-6 bg-gray-700 rounded-lg border-l-4 border-green-500">
+                        <h3 class="text-xl font-bold mb-4 flex items-center gap-2">
+                            <iconify-icon icon="mdi:check-circle" class="text-2xl text-green-400"></iconify-icon>
+                            Résultats
+                        </h3>
+                        <p id="quizScore" class="text-lg"></p>
+                        <button onclick="restartQuiz()" class="mt-4 px-6 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg flex items-center gap-2 transition">
+                            <iconify-icon icon="mdi:restart"></iconify-icon>
+                            Recommencer
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="bg-gray-800 border-t border-gray-700 mt-16 py-8">
+            <div class="max-w-7xl mx-auto px-4 text-center text-gray-400">
+                <div class="flex items-center justify-center gap-2 mb-2">
+                    <iconify-icon icon="mdi:linux" class="text-2xl text-orange-500"></iconify-icon>
+                    <p>SudoLearn - Plateforme d'apprentissage des commandes Linux</p>
+                </div>
+                <p class="mt-2 text-sm">Créé pour les débutants et utilisateurs intermédiaires</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="commands-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
